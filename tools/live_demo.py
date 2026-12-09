@@ -201,7 +201,13 @@ def main():
     while running:
         for e in pygame.event.get():
             if e.type == pygame.QUIT:
-                running = False
+                # WSLg / 无窗口管理器的环境下，窗口重建或失焦会误报 QUIT。
+                # 显示仍有效时忽略它，只认 Q / Esc 退出。
+                if pygame.display.get_init() and pygame.display.get_surface() is not None:
+                    print('    忽略一次误报的 QUIT（显示仍有效）', flush=True)
+                else:
+                    print('    显示已失效，退出', flush=True)
+                    running = False
             elif e.type == pygame.KEYDOWN:
                 if e.key in (pygame.K_q, pygame.K_ESCAPE):
                     running = False
@@ -286,7 +292,7 @@ def main():
             ]
             for i, (txt, col) in enumerate(lines):
                 win.blit(small.render(txt, True, col), (8, 512 + 4 + i * 22))
-            pygame.display.update((0, 512, 512, HUD_H))
+            pygame.display.flip()   # 必须整屏刷新：只刷新 HUD 条会让场景区永远黑屏
             pygame.display.set_caption(
                 f'epoch {epoch} | seed {ep.seed} | step {ep.t}/{args.max_steps} | '
                 f'best {ep.best:.3f}' + ('  SUCCESS' if ok else ''))
