@@ -44,6 +44,43 @@
 
 ---
 
+## ▶ 实时交互演示（自己按 R 重置随机初始状态）
+
+不想只看图？这个脚本把训练好的策略放进 Push-T 环境**现场跑**，你随时换一个随机初始状态，看它能不能把方块推到目标。
+
+```bash
+bash env/live-demo.sh
+# 默认自动选 run 目录里 test_mean_score 最高的 checkpoint（本例 epoch 300）
+# 想指定:  bash env/live-demo.sh path/to/epoch=0300-test_mean_score=0.962.ckpt
+```
+
+![实时演示窗口](figures/live-demo-window.png)
+
+窗口按键（焦点需在窗口上）：
+
+| 键 | 作用 |
+|---|---|
+| **`R`** | **换一个随机初始状态，立刻重新开跑** |
+| `N` | 按官方测试种子序列（4300000, 4300001, …）取下一个 |
+| `S` | 重放当前种子（同种子不同采样噪声，结果会不同——这就是本文反复强调的随机性） |
+| `Space` | 暂停 / 继续 |
+| `.` | 暂停时单步推进 |
+| `K` | 切换到同目录的下一个 checkpoint |
+| `P` | 把当前窗口存成 PNG |
+| `Q` / `Esc` | 退出 |
+
+底部 HUD 实时显示：`epoch` / `seed` / `step` / 当前 `coverage` / 本回合 `best` / 是否达成 0.95，以及累计成功次数。回合结束后自动换下一个随机种子继续，形成循环。
+
+**实现要点**（源码在 `tools/live_demo.py`，约 300 行）：
+
+- GPU 上单次扩散采样约 30–50 ms，而 8 步动作要播放 0.8 秒，所以推理被完全掩盖 → **可以边推理边渲染，不需要"先算后播"**
+- 每 8 步重新规划一次（`n_action_steps=8`），与官方评测完全同一条推理路径
+- 环境用 `legacy=True`，与官方数据一致
+- 画面用 `rgb_array` + 自绘窗口：上方 512×512 场景，下方 74 px HUD，避免遮挡推杆
+- 无 CUDA 时自动退回 CPU（慢但能跑）
+
+---
+
 ## 目录结构
 
 ```
@@ -74,6 +111,7 @@
 │   ├── resume-train.sh            断点续训
 │   ├── eval-gpu.sh                官方评测（参数：checkpoint [输出目录] [设备]）
 │   ├── collect-demo.sh            人工示教采集
+│   ├── live-demo.sh               启动交互式实时演示
 │   ├── pause-train.sh             安全暂停（避开异步写盘）
 │   └── migrate-wsl-to-d.ps1       把 WSL 迁到数据盘（带参数）
 ├── tools/                     不修改 upstream 的辅助脚本
