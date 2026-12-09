@@ -63,7 +63,8 @@
 ├── results/                   原始评测/训练数据
 │   ├── eval_log_ours_epoch300.json
 │   ├── eval_log_ours_epoch500.json
-│   ├── eval_log_official_backend_baseline.json
+│   ├── eval_log_official_gpu_backend.json   官方 ckpt 在 GPU 后端（0.9155）
+│   ├── eval_log_official_cpu_backend.json   同一 ckpt 在 CPU 后端（0.9413）
 │   ├── scan50_epoch300.json       50 种子的逐帧扫描
 │   ├── three_model_compare.npz
 │   ├── train_logs.json.txt        训练指标全量
@@ -75,6 +76,29 @@
 ```
 
 **本仓库不含**：上游源码、数据集（31 MB）、模型权重（1 GB）。请按下文自行下载。
+
+---
+
+## 验证报告数字
+
+本仓库的报告不是"手抄"的——所有数字都可以用一条命令从 `results/` 重算：
+
+```bash
+python tools/verify_report_numbers.py --strict
+```
+
+它只用标准库，不需要 GPU、torch 或数据集，会逐项打印「报告值 vs 实算值」，全部一致才返回 0。当前状态：
+
+```
+50/50 项一致   exit=0
+```
+
+覆盖：三个模型的均值/标准误、配对 t 检验、逐回合相关性、成功/失败四格表、
+50 种子扫描的峰值步数分布、近失分析、稳定性统计、训练日志的 rollout 记录。
+
+> 这个脚本本身也抓到过一个真实错误：仓库最初打包的"官方 checkpoint 基线"
+> 文件其实是 CPU 后端结果（0.9413），而报告用的是 GPU 后端（0.9155）。
+> 现在两份都按后端分别命名保留了。
 
 ---
 

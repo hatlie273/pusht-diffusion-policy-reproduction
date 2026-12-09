@@ -11,7 +11,7 @@
 | 训练指标（每 epoch 一行） | `results/train_logs.json.txt` | 由 workspace 的 `json_logger` 写出 |
 | 我们 epoch300 的评测 | `results/eval_log_ours_epoch300.json` | 官方 `eval.py`，GPU |
 | 我们 epoch500 的评测 | `results/eval_log_ours_epoch500.json` | 官方 `eval.py`，GPU |
-| 官方 checkpoint 的评测 | `results/eval_log_official_backend_baseline.json` | 官方 `eval.py`，GPU |
+| 官方 checkpoint 的评测 | `results/eval_log_official_gpu_backend.json` | 官方 `eval.py`，GPU |
 | 50 种子逐帧扫描 | `results/scan50_epoch300.json` | 自写脚本，记录峰值步数/位姿误差/末帧 |
 | 三模型逐回合对照 | `results/three_model_compare.npz` | 由上述三份 eval_log 提取 |
 
@@ -268,7 +268,7 @@ def rw(p):
     return np.array([v for k,v in sorted(d.items()) if k.startswith('test/sim_max_reward_')])
 a=rw('results/eval_log_ours_epoch300.json')
 b=rw('results/eval_log_ours_epoch500.json')
-c=rw('results/eval_log_official_backend_baseline.json')
+c=rw('results/eval_log_official_gpu_backend.json')
 print('means', a.mean(), b.mean(), c.mean())
 print('corr e300 vs official', np.corrcoef(a,c)[0,1])
 d=a-c; print('paired t', d.mean()/(d.std(ddof=1)/np.sqrt(len(d))))
