@@ -11,6 +11,7 @@ state 设进环境、补一次 step 刷新缓存，再渲染。
 """
 import hashlib
 import os
+import sys
 
 import numpy as np
 import pygame
@@ -19,8 +20,10 @@ import zarr
 from diffusion_policy.env.pusht.pusht_keypoints_env import PushTKeypointsEnv
 from diffusion_policy.env.pusht.pusht_env import pymunk_to_shapely
 
-ZP = '/root/pusht/upstream/data/pusht/pusht_cchi_v7_replay.zarr'
-SNAP_DIR = '/root/pusht/work/play-snapshots'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import UPSTREAM
+ZP = os.environ.get('PUSHT_ZARR', os.path.join(UPSTREAM, 'data', 'pusht', 'pusht_cchi_v7_replay.zarr'))
+SNAP_DIR = os.environ.get('SNAP_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'work', 'play-snapshots'))
 FPS = 10
 
 pygame.init()

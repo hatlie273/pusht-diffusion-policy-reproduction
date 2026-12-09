@@ -7,15 +7,17 @@
 """
 import json
 import os
+import sys
 import time
 import datetime
 
 import pygame
 
-RUN_DIR = os.environ.get('WATCH_RUN_DIR',
-    '/root/pusht/upstream/data/outputs/2026.12.09/09.57.46_train_diffusion_unet_lowdim_pusht_lowdim')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import resolve_run_dir
+RUN_DIR = resolve_run_dir()
 LOG = os.path.join(RUN_DIR, 'logs.json.txt')
-SHOT = '/root/pusht/work/dashboard-shot.png'
+SHOT = os.environ.get('DASHBOARD_SHOT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'work', 'dashboard-shot.png'))
 GPU_BASELINE = 0.9155
 PUBLISHED = 0.969
 TOTAL_EPOCHS = 5000

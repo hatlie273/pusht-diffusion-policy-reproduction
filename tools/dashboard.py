@@ -13,8 +13,9 @@ import sys
 import time
 import datetime
 
-RUN_DIR = os.environ.get('WATCH_RUN_DIR',
-    '/root/pusht/upstream/data/outputs/2026.12.09/09.57.46_train_diffusion_unet_lowdim_pusht_lowdim')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import resolve_run_dir
+RUN_DIR = resolve_run_dir()
 LOG = os.path.join(RUN_DIR, 'logs.json.txt')
 GPU_BASELINE = 0.9155      # 官方 checkpoint 在同后端（GPU）的 50 回合成绩
 PUBLISHED = 0.969          # 发布 checkpoint 文件名上的数值（不同后端，仅作参考）

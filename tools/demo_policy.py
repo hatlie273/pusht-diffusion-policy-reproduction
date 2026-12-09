@@ -7,6 +7,7 @@ GPU 空闲时单次扩散采样约几十毫秒，远小于 8 步的播放时间�
 """
 import json
 import os
+import sys
 import collections
 
 os.environ.setdefault('OMP_NUM_THREADS', '2')
@@ -20,9 +21,13 @@ import hydra
 from diffusion_policy.env.pusht.pusht_keypoints_env import PushTKeypointsEnv
 from diffusion_policy.env.pusht.pusht_env import pymunk_to_shapely
 
-RUN_DIR = '/root/pusht/upstream/data/outputs/2026.12.09/09.57.46_train_diffusion_unet_lowdim_pusht_lowdim'
-CKPT = os.path.join(RUN_DIR, 'checkpoints', 'epoch=0300-test_mean_score=0.962.ckpt')
-EVAL_LOG = '/root/pusht/work/eval-e300/eval_log.json'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import resolve_run_dir, resolve_ckpt
+
+RUN_DIR = resolve_run_dir()
+CKPT = resolve_ckpt(RUN_DIR, os.environ.get('DEMO_CKPT'),
+                    name='epoch=0300-test_mean_score=0.962.ckpt')
+EVAL_LOG = os.environ.get('DEMO_EVAL_LOG', '')
 DEVICE = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 N_OBS, N_ACT, MAX_STEPS, FPS = 2, 8, 300, 10
 

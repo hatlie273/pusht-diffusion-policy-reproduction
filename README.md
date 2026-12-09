@@ -42,15 +42,16 @@
 │   ├── 00-environment-notes.md
 │   ├── 00-original-differences.md
 │   └── 00-legacy-manifest.json
-├── env/                       环境定义与可执行脚本
+├── env/                       环境定义与可执行脚本（全部参数化，见下）
+│   ├── _common.sh                 共用的路径解析（被其他脚本 source）
 │   ├── robodiff-pusht-cpu.yaml    CPU 版（用于链路验证）
 │   ├── robodiff-pusht-gpu.yaml    GPU 版（用于训练）
 │   ├── train-published.sh         按发布配置启动训练
 │   ├── resume-train.sh            断点续训
-│   ├── eval-gpu.sh                官方评测
+│   ├── eval-gpu.sh                官方评测（参数：checkpoint [输出目录] [设备]）
 │   ├── collect-demo.sh            人工示教采集
 │   ├── pause-train.sh             安全暂停（避开异步写盘）
-│   └── migrate-wsl-to-d.ps1       把 WSL 迁到 D 盘
+│   └── migrate-wsl-to-d.ps1       把 WSL 迁到数据盘（带参数）
 ├── tools/                     不修改 upstream 的辅助脚本
 │   ├── run_official.py        包裹官方脚本，修复 torch 2.6+ 的 weights_only
 │   ├── dashboard.py           终端看板
@@ -87,6 +88,31 @@
 | 磁盘 | WSL 虚拟磁盘放在 D 盘 | 需约 40 GB |
 
 **如果你用的是 sm_86 或更老的卡**，可以完全按官方 `conda_environment.yaml` 来，就不需要本文档里关于 torch 的替换。
+
+---
+
+## 脚本的环境变量
+
+所有 `env/*.sh` 都通过 `env/_common.sh` 解析路径，**没有任何硬编码的绝对路径**。默认值：
+
+| 变量 | 默认值 | 含义 |
+|---|---|---|
+| `UPSTREAM` | `<repo>/upstream` | 官方仓库位置 |
+| `ENV_PREFIX` | `/opt/miniforge3/envs/robodiff-gpu` | conda 环境前缀 |
+| `WORK_DIR` | `<repo>/work` | 日志与临时文件 |
+| `RESULTS_DIR` | `<repo>/results` | 评测输出 |
+
+如果你的环境不在这些位置，先导出再运行：
+
+```bash
+export UPSTREAM=$HOME/projects/diffusion_policy
+export ENV_PREFIX=$HOME/miniforge3/envs/robodiff-gpu
+```
+
+`tools/*.py` 同理：`dashboard.py` / `dashboard_window.py` / `watch_policy.py` 用
+`WATCH_RUN_DIR` 指定训练输出目录（不给则自动取 `$UPSTREAM/data/outputs/` 下最新的），
+`demo_policy.py` 另可用 `DEMO_CKPT` 指定 checkpoint，
+`play_official_demo.py` 用 `PUSHT_ZARR` 指定数据集。
 
 ---
 
@@ -171,8 +197,9 @@ wget -O ckpt.ckpt \
 # 1) 单回合自检：用官方 checkpoint，确认推理链路
 python tools/smoke_eval.py -c /path/to/ckpt -o out/smoke -d cuda:0 -n 1
 
-# 2) 完整官方评测：50 回合
-bash env/eval-gpu.sh /path/to/ckpt
+# 2) 完整官方评测：50 回合（第一个参数是 checkpoint，第二个是输出目录）
+bash env/eval-gpu.sh /path/to/epoch=0550-test_mean_score=0.969.ckpt
+bash env/eval-gpu.sh /path/to/ckpt.ckpt results/my-eval cuda:0
 
 # 3) 记录这个结果作为"本机基线"——后续一切比较都对着它
 ```

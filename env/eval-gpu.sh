@@ -1,31 +1,53 @@
 #!/usr/bin/env bash
-# 用同一 checkpoint 在 GPU 上重跑官方评测，用于判定 CPU 基线 0.9413 与发布值 0.969
-# 之间的差距是否来自后端数值差异。
+# 用官方 eval.py 评测指定 checkpoint（官方脚本，未改一行）。
 #
-# 除 --device 之外，一切都与 CPU 那次完全相同：
-#   同一 checkpoint 文件、同一个官方 eval.py、同一批种子（test_start_seed 4300000
-#   由 checkpoint 内部配置提供）、同样 50 回合。
+# 配置不是外部传入的，而是从 checkpoint 内部的 payload['cfg'] 还原，
+# 所以「用哪个 checkpoint 就是哪套配置」，不会配错。
+#
+# 用法:
+#   bash env/eval-gpu.sh <checkpoint.ckpt> [output_dir] [device]
+#
+#   例:
+#     bash env/eval-gpu.sh /path/to/epoch=0550-test_mean_score=0.969.ckpt
+#     bash env/eval-gpu.sh /path/to/ckpt.ckpt results/eval-mine cuda:0
+#
+# 注意: 50 个测试种子（4300000–4300049）来自 checkpoint 内部配置的
+#       test_start_seed，不需要也不能在此指定。
+#
+# 环境变量: UPSTREAM / ENV_PREFIX / WORK_DIR / RESULTS_DIR
 set -uo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_common.sh"
+need_env; need_upstream
 
-ENV=/opt/miniforge3/envs/robodiff-gpu
-export PATH=$ENV/bin:$PATH
-export WANDB_MODE=disabled
-cd /root/pusht/upstream
+CKPT="${1:-}"
+OUT="${2:-$RESULTS_DIR/eval-$(date +%Y%m%d-%H%M%S)}"
+DEVICE="${3:-cuda:0}"
 
-OUT=${1:-/root/pusht/work/eval-gpu}
+if [ -z "$CKPT" ]; then
+  echo "用法: bash env/eval-gpu.sh <checkpoint.ckpt> [output_dir] [device]" >&2
+  exit 2
+fi
+[ -f "$CKPT" ] || die "checkpoint 不存在: $CKPT"
+case "$OUT" in /*) ;; *) OUT="$REPO_DIR/$OUT" ;; esac
 if [ -e "$OUT" ]; then
-  echo "输出目录已存在，改为带时间戳的新目录"
+  echo "输出目录已存在，改用带时间戳的新目录"
   OUT="${OUT}.$(date +%s)"
 fi
 
-date -Is
-python -c "import torch;print('torch',torch.__version__,'| cuda',torch.cuda.is_available(),'|',torch.cuda.get_device_name(0) if torch.cuda.is_available() else '-')"
+cd "$UPSTREAM" || die "无法进入 $UPSTREAM"
 
-python /root/pusht/tools/run_official.py /root/pusht/upstream/eval.py \
-  --checkpoint "/root/pusht/artifacts/epoch=0550-test_mean_score=0.969.ckpt" \
+date -Is
+echo "checkpoint = $CKPT"
+echo "output_dir = $OUT"
+echo "device     = $DEVICE"
+$PY -c "import torch;print('torch',torch.__version__,'| cuda',torch.cuda.is_available())"
+
+$PY "$REPO_DIR/tools/run_official.py" "$UPSTREAM/eval.py" \
+  --checkpoint "$CKPT" \
   --output_dir "$OUT" \
-  --device cuda:0
+  --device "$DEVICE"
 
 echo "eval_exit=$?"
 echo "output_dir=$OUT"
+echo "结果文件 = $OUT/eval_log.json"
 date -Is

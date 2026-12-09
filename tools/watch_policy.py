@@ -13,6 +13,7 @@
 按键：Q 退出。
 """
 import os
+import sys
 import time
 import collections
 
@@ -30,9 +31,10 @@ torch.set_num_threads(3)
 from diffusion_policy.env.pusht.pusht_keypoints_env import PushTKeypointsEnv
 from diffusion_policy.env.pusht.pusht_env import pymunk_to_shapely
 
-RUN_DIR = os.environ.get('WATCH_RUN_DIR',
-    '/root/pusht/upstream/data/outputs/2026.12.09/09.57.46_train_diffusion_unet_lowdim_pusht_lowdim')
-CKPT = os.path.join(RUN_DIR, 'checkpoints', 'latest.ckpt')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import resolve_run_dir, resolve_ckpt
+RUN_DIR = resolve_run_dir()
+CKPT = resolve_ckpt(RUN_DIR, os.environ.get('WATCH_CKPT'))
 # 每个 checkpoint 跑 3 个不同测试种子：既填满两次存档之间的空等，
 # 也能看出策略是否只对某一个初始位姿有效
 SEEDS = [int(x) for x in os.environ.get('WATCH_SEEDS', '4300000,4300001,4300002').split(',')]
