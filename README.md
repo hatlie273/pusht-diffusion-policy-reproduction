@@ -22,6 +22,28 @@
 
 ---
 
+## 结果一览
+
+三个模型在同一批 50 个测试种子上的逐回合对比。左边散点几乎不沿对角线分布——`corr = +0.119`，说明**同一批种子下，"哪个回合会成功"在两个模型之间几乎无法互相预测**：
+
+![三模型逐回合对比](figures/three-model-compare.png)
+
+失败的本质是"近失"而不是"不会做"——失败回合在覆盖率峰值时刻的位置误差中位只有 3.1 px、角度误差 1.5°。50 个回合里有 20 个卡在 0.90–0.95 这条窄带上：
+
+![50 种子扫描分析](figures/scan50-analysis.png)
+
+过拟合的四条证据：训练种子得分趋近 1.0、测试得分进平台期、`train_loss` 仍在降、train−test 差距扩大到 +0.093：
+
+![过拟合分析](figures/overfit-analysis.png)
+
+同一个种子重复 8 次（同权重、同种子，只有采样噪声不同），结果从 0.387 到 0.969，且 8 次都是"后段才上轨道"：
+
+![单种子八次重复](figures/seed4300007-curves.png)
+
+**更多图解**（状态与关键点、滑窗与 padding、归一化、UNet 结构、掩码与扩散、官方示教动态）见 **[docs/11-how-it-works.md](docs/11-how-it-works.md)**。
+
+---
+
 ## 目录结构
 
 ```
@@ -38,7 +60,9 @@
 │   ├── 07-training.md         训练记录与配置一致性验证
 │   ├── 08-analysis.md         结果分析：过拟合、可复现性、失败模式
 │   ├── 09-pause-state.md      暂停/续训的状态与代价
+│   ├── 11-how-it-works.md     原理图解（状态/关键点/滑窗/UNet/扩散，图全部内嵌）
 │   ├── 10-incident-oom.md     OOM 事故复盘
+│   ├── 11-how-it-works.md       原理图解（全部教学图内嵌）
 │   ├── 00-environment-notes.md
 │   ├── 00-original-differences.md
 │   └── 00-legacy-manifest.json
