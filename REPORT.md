@@ -192,6 +192,7 @@ meta/episode_ends (206,)
 `state` 的 5 个数与 9 个关键点的几何含义（含重心偏移这个易踩的坑）：
 
 ![state 五维与关键点](figures/state-5-values-explained.png)
+
 详见 `docs/01-pipeline.md`。
 
 ---
@@ -470,4 +471,5 @@ corr(我们的 epoch300, epoch500) = +0.641
 - Push-T 环境改编自 IBC（`google-research/ibc`）
 
 本仓库只包含**复现过程、脚本与结果**，不含上游源码、数据集与模型权重（请按第 11 章自行下载）。
+
 
