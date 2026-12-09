@@ -434,7 +434,8 @@ corr(我们的 epoch300, epoch500) = +0.641
 | `figures/scan50-analysis.png` | 50 种子的峰值步数、近失分析、稳定性 |
 | `figures/seed4300007-curves.png` | 单种子 8 次重复的覆盖率轨迹 |
 | `figures/official-episodes-grid.png` | 官方示教 4 条抽样 |
-| `figures/anim-official-short-median.gif` | 官方示教动态（2 条） |
+| `figures/anim-official-short-median.gif` | 官方示教动态（ep205 最短 + ep142 中位） |
+| `figures/anim-official-ep0.gif` | 官方示教动态（ep0） |
 | `figures/user-demo-grid.png` | 亲自采集的 1 条示教 |
 | `figures/dashboard-shot.png` | 训练看板截图 |
 | `figures/window-canvas-snapshot.png` | 实时演示窗口截图 |
