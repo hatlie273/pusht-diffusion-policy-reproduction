@@ -1,0 +1,39 @@
+=== 选区结果 ===
+  总回合 206   验证 4   训练选中 90   未使用 112
+  验证集: [18, 90, 134, 157]
+  训练前 10 个: [7, 9, 10, 11, 13, 16, 20, 25, 26, 27]
+  训练后 10 个: [184, 185, 188, 189, 192, 194, 195, 198, 200, 203]
+
+=== 是不是「前 90 个」？===
+  训练索引是否等于 0..89: False
+  是否升序: True   最小 7  最大 203
+  被跳过的索引示例: [0, 1, 2, 3, 4, 5, 6, 8, 12, 14, 15, 17, 18, 19, 21]
+
+=== 可复现性 ===
+  再次调用是否同一集合: True
+
+=== 抽样是否对回合长度有偏 ===
+                数量       均长      中位     最短     最长
+  训练选中          90   126.18   125.0     60    246
+  未使用          112   123.77   121.5     49    205
+  验证集            4   108.00   111.5     86    123
+  全体           206   124.51   122.0     49    246
+
+  训练选中总步数 11356   窗口数 10726
+  验证总步数 432
+
+=== 代码逻辑（sampler.py）===
+def downsample_mask(mask, max_n, seed=0):
+    # subsample training data
+    train_mask = mask
+    if (max_n is not None) and (np.sum(train_mask) > max_n):
+        n_train = int(max_n)
+        curr_train_idxs = np.nonzero(train_mask)[0]
+        rng = np.random.default_rng(seed=seed)
+        train_idxs_idx = rng.choice(len(curr_train_idxs), size=n_train, replace=False)
+        train_idxs = curr_train_idxs[train_idxs_idx]
+        train_mask = np.zeros_like(train_mask)
+        train_mask[train_idxs] = True
+        assert np.sum(train_mask) == n_train
+    return train_mask
+

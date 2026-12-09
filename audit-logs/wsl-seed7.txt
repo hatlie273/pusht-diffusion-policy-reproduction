@@ -1,0 +1,18 @@
+/opt/miniforge3/envs/robodiff-gpu/lib/python3.9/site-packages/wandb/apis/public.py:2997: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+pygame 2.1.2 (SDL 2.0.16, Python 3.9.15)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+=== seed 4300007 x8 ===
+  run1: max=0.969@step294 last=0.830 early100=0.050 late100=0.969 success=Y@248
+  run2: max=0.387@step253 last=0.214 early100=0.043 late100=0.387 success=N
+  run3: max=0.959@step261 last=0.444 early100=0.043 late100=0.959 success=Y@261
+  run4: max=0.903@step287 last=0.834 early100=0.225 late100=0.903 success=N
+  run5: max=0.939@step292 last=0.849 early100=0.152 late100=0.939 success=N
+  run6: max=0.937@step281 last=0.818 early100=0.044 late100=0.937 success=N
+  run7: max=0.896@step299 last=0.839 early100=0.043 late100=0.896 success=N
+  run8: max=0.925@step296 last=0.924 early100=0.057 late100=0.925 success=N
+
+  max coverage mean 0.864 range [0.387,0.969]
+  late(200-300) mean 0.864   early(0-100) mean 0.082
+  late>early+0.1 : 8/8
+saved

@@ -1,0 +1,41 @@
+=== rollout 完整记录 ===
+ epoch  train_score  test_score       gap  train_loss
+     0       0.1119      0.1119   -0.0000     0.95407
+    50       0.3378      0.2599   +0.0779     0.01564
+    50       0.4444      0.3536   +0.0909     0.01560
+   100       0.7224      0.7756   -0.0533     0.00963
+   150       0.8838      0.8996   -0.0158     0.00740
+   200       0.9703      0.9535   +0.0168     0.00583
+   250       0.9730      0.9404   +0.0327     0.00496
+   300       0.9246      0.9619   -0.0373     0.00424
+   350       0.9969      0.9575   +0.0394     0.00394
+   400       0.9805      0.9552   +0.0253     0.00345
+   450       0.9846      0.9548   +0.0297     0.00333
+   500       0.9975      0.9050   +0.0925     0.00307
+
+=== 每 50 轮的 train_loss 与动作误差 ===
+  epoch     0  train_loss 1.05634
+  epoch    50  train_loss 0.01377
+  epoch   100  train_loss 0.00831
+  epoch   150  train_loss 0.00766
+  epoch   200  train_loss 0.00633
+  epoch   250  train_loss 0.00456
+  epoch   300  train_loss 0.00450
+  epoch   350  train_loss 0.00413
+  epoch   400  train_loss 0.00356
+  epoch   450  train_loss 0.00290
+  epoch   500  train_loss 0.00347
+  epoch   550  train_loss 0.00240
+
+latest.ckpt epoch = 500  global_step = 21082
+
+=== checkpoint 文件 ===
+   
+Dec 9 09:58 epoch=0000-test_mean_score=0.112.ckpt
+Dec 9 10:05 epoch=0050-test_mean_score=0.260.ckpt
+Dec 9 13:37 epoch=0200-test_mean_score=0.954.ckpt
+Dec 9 13:55 epoch=0300-test_mean_score=0.962.ckpt
+Dec 9 14:04 epoch=0350-test_mean_score=0.957.ckpt
+Dec 9 14:13 epoch=0400-test_mean_score=0.955.ckpt
+Dec 9 14:21 epoch=0450-test_mean_score=0.955.ckpt
+Dec 9 14:30 latest.ckpt

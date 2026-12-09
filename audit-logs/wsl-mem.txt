@@ -1,0 +1,18 @@
+=== 各进程内存占用（RSS）===
+进程                PID    RSS(MB)   线程
+看板窗口         2467         66       10
+观察窗口         3149       2016       17
+训练主进程        17      10748       30
+
+=== 内存总体 ===
+              total        used        free      shared  buff/cache   available
+Mem:          15717       14300         214          88        1202        1126
+
+=== 内存占用前 6 名进程 ===
+    PID   RSS COMMAND
+     17 11006188 python
+   5448 10928268 pt_data_worker
+   3149 2064648 python
+     52 99052 python
+     53 94848 python
+     47 93260 python

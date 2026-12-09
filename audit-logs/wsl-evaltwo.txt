@@ -1,0 +1,10 @@
+=== 评测 epoch=0300-test_mean_score=0.962.ckpt -> e300 ===
+[run_official] torch 2.7.1+cu128: weights_only 已恢复为 False
+pygame 2.1.2 (SDL 2.0.16, Python 3.9.15)
+  test/mean_score  = 0.9721
+  train/mean_score = 0.9816
+=== 评测 latest.ckpt -> e500 ===
+[run_official] torch 2.7.1+cu128: weights_only 已恢复为 False
+pygame 2.1.2 (SDL 2.0.16, Python 3.9.15)
+  test/mean_score  = 0.9382
+  train/mean_score = 0.9905

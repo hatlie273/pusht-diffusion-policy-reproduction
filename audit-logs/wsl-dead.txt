@@ -1,0 +1,42 @@
+=== 训练进程是否存在 ===
+ 不存在
+
+=== 所有 python 进程 ===
+   2467 65976       58:38 python /root/pusht/tools/dashboard_window.py
+
+=== 内核日志 OOM 记录 ===
+[ 5380.149731] python invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[ 5380.150243]  oom_kill_process+0x106/0x230
+[ 5380.165359] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[ 5380.200838] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=distro-234,mems_allowed=0,global_oom,task_memcg=/wsl-user/distro-234,task=python,pid=315,uid=0
+[ 5380.201968] Out of memory: Killed process 315 (python) total-vm:66666164kB, anon-rss:14295996kB, file-rss:752kB, shmem-rss:68364kB, UID:0 pgtables:37036kB oom_score_adj:0
+
+=== 训练日志尾部 ===
+    self.run()
+  File "/opt/miniforge3/envs/robodiff-gpu/lib/python3.9/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/root/pusht/upstream/diffusion_policy/gym_util/async_vector_env.py", line 669, in _worker_shared_memory
+    pipe.send((None, False))
+  File "/opt/miniforge3/envs/robodiff-gpu/lib/python3.9/multiprocessing/connection.py", line 211, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/opt/miniforge3/envs/robodiff-gpu/lib/python3.9/multiprocessing/connection.py", line 416, in _send_bytes
+    self._send(header + buf)
+  File "/opt/miniforge3/envs/robodiff-gpu/lib/python3.9/multiprocessing/connection.py", line 373, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+=== checkpoints ===
+total 8157768
+drwxr-xr-x 2 root root       4096 Dec  9 14:21 .
+drwxr-xr-x 6 root root       4096 Dec  9 09:58 ..
+-rw-r--r-- 1 root root 1044186495 Dec  9 09:58 epoch=0000-test_mean_score=0.112.ckpt
+-rw-r--r-- 1 root root 1044186495 Dec  9 10:05 epoch=0050-test_mean_score=0.260.ckpt
+-rw-r--r-- 1 root root 1044186495 Dec  9 13:37 epoch=0200-test_mean_score=0.954.ckpt
+-rw-r--r-- 1 root root 1044186495 Dec  9 13:55 epoch=0300-test_mean_score=0.962.ckpt
+-rw-r--r-- 1 root root 1044186495 Dec  9 14:04 epoch=0350-test_mean_score=0.957.ckpt
+-rw-r--r-- 1 root root 1044186495 Dec  9 14:13 epoch=0400-test_mean_score=0.955.ckpt
+-rw-r--r-- 1 root root 1044186495 Dec  9 14:21 epoch=0450-test_mean_score=0.955.ckpt
+-rw-r--r-- 1 root root 1044186495 Dec  9 14:30 latest.ckpt
+
+=== logs 最后一条 ===
+{"train_loss": 0.0022386759519577026, "global_step": 23181, "epoch": 550, "lr": 9.71355357867126e-05}

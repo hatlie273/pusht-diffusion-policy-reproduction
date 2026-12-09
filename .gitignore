@@ -1,0 +1,35 @@
+# 模型权重与数据集（体积大，请按 README 自行下载）
+*.ckpt
+*.pth
+*.pt
+*.zip
+*.tar.gz
+data/
+upstream/
+
+# 训练产物
+outputs/
+wandb/
+media/
+snapshots/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时
+tmp/
+*.log.txt

@@ -1,0 +1,55 @@
+/opt/miniforge3/envs/robodiff-gpu/lib/python3.9/site-packages/wandb/apis/public.py:2997: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+pygame 2.1.2 (SDL 2.0.16, Python 3.9.15)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+  4300000 max=0.882@step182 last=0.750 pos=  5.8px ang=  1.3deg N
+  4300001 max=0.967@step227 last=0.967 pos=  0.7px ang=  0.6deg Y@226
+  4300002 max=0.974@step255 last=0.755 pos=  1.4px ang=  0.7deg Y@255
+  4300003 max=0.953@step101 last=0.857 pos=  2.0px ang=  0.0deg Y@101
+  4300004 max=0.912@step105 last=0.859 pos=  5.7px ang=  2.1deg N
+  4300005 max=0.946@step161 last=0.672 pos=  1.8px ang=  0.6deg N
+  4300006 max=0.969@step159 last=0.921 pos=  2.3px ang=  1.3deg Y@158
+  4300007 max=0.925@step296 last=0.924 pos=  4.3px ang=  0.8deg N
+  4300008 max=0.892@step221 last=0.740 pos=  3.8px ang=  4.0deg N
+  4300009 max=0.973@step75 last=0.498 pos=  1.8px ang=  1.3deg Y@75
+  4300010 max=0.949@step166 last=0.691 pos=  1.8px ang=  0.9deg N
+  4300011 max=0.973@step192 last=0.883 pos=  1.4px ang=  0.0deg Y@192
+  4300012 max=0.955@step247 last=0.861 pos=  3.0px ang=  2.0deg Y@247
+  4300013 max=0.969@step257 last=0.913 pos=  2.2px ang=  1.3deg Y@256
+  4300014 max=0.990@step266 last=0.748 pos=  0.6px ang=  0.5deg Y@252
+  4300015 max=0.951@step76 last=0.905 pos=  1.9px ang=  0.3deg Y@76
+  4300016 max=0.931@step280 last=0.500 pos=  4.4px ang=  3.1deg N
+  4300017 max=0.963@step277 last=0.354 pos=  1.7px ang=  0.1deg Y@277
+  4300018 max=0.934@step231 last=0.845 pos=  1.5px ang=  1.4deg N
+  4300019 max=0.763@step300 last=0.763 pos= 11.0px ang=  2.0deg N
+  4300020 max=0.969@step127 last=0.928 pos=  2.0px ang=  0.8deg Y@126
+  4300021 max=0.968@step250 last=0.809 pos=  1.9px ang=  0.5deg Y@197
+  4300022 max=0.939@step249 last=0.832 pos=  2.4px ang=  0.3deg N
+  4300023 max=0.954@step281 last=0.856 pos=  2.6px ang=  0.4deg Y@265
+  4300024 max=0.963@step194 last=0.821 pos=  1.4px ang=  0.3deg Y@193
+  4300025 max=0.944@step209 last=0.790 pos=  2.8px ang=  1.3deg N
+  4300026 max=0.948@step197 last=0.788 pos=  1.9px ang=  0.1deg N
+  4300027 max=0.903@step218 last=0.740 pos=  5.4px ang=  2.3deg N
+  4300028 max=0.891@step83 last=0.735 pos=  6.0px ang=  4.2deg N
+  4300029 max=0.927@step226 last=0.735 pos=  1.2px ang=  3.1deg N
+  4300030 max=0.974@step258 last=0.824 pos=  1.7px ang=  0.7deg Y@255
+  4300031 max=0.993@step274 last=0.621 pos=  0.2px ang=  0.2deg Y@272
+  4300032 max=0.982@step85 last=0.763 pos=  1.2px ang=  0.6deg Y@80
+  4300033 max=0.947@step215 last=0.904 pos=  3.5px ang=  2.6deg N
+  4300034 max=0.923@step191 last=0.920 pos=  3.9px ang=  0.1deg N
+  4300035 max=0.959@step263 last=0.800 pos=  1.7px ang=  0.1deg Y@263
+  4300036 max=0.963@step246 last=0.919 pos=  0.6px ang=  0.9deg Y@224
+  4300037 max=0.950@step271 last=0.720 pos=  0.6px ang=  1.5deg N
+  4300038 max=0.937@step239 last=0.778 pos=  2.8px ang=  0.4deg N
+  4300039 max=0.954@step297 last=0.954 pos=  0.9px ang=  1.7deg Y@295
+  4300040 max=0.983@step154 last=0.921 pos=  0.2px ang=  0.6deg Y@154
+  4300041 max=0.918@step155 last=0.825 pos=  1.1px ang=  3.1deg N
+  4300042 max=0.911@step85 last=0.831 pos=  3.1px ang=  0.9deg N
+  4300043 max=0.949@step176 last=0.784 pos=  3.7px ang=  1.9deg N
+  4300044 max=0.870@step225 last=0.847 pos=  6.8px ang=  0.1deg N
+  4300045 max=0.981@step201 last=0.275 pos=  0.5px ang=  0.7deg Y@161
+  4300046 max=0.952@step280 last=0.920 pos=  3.4px ang=  2.2deg Y@280
+  4300047 max=0.920@step211 last=0.711 pos=  1.0px ang=  2.2deg N
+  4300048 max=0.938@step271 last=0.932 pos=  2.6px ang=  3.1deg N
+  4300049 max=0.970@step206 last=0.938 pos=  1.4px ang=  1.3deg Y@206
+saved
